@@ -1,0 +1,5 @@
+{
+  "categories": { "correctness": "off" },
+  "ignorePatterns": ["data/**"],
+  "rules": { "curly": ["error", "all"] }
+}

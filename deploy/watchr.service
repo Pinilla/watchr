@@ -1,0 +1,27 @@
+[Unit]
+Description=Watchr, a movie and TV show picker for two
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=watchr
+Group=watchr
+WorkingDirectory=/opt/watchr
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3600
+Environment=WATCHR_DATA=/var/lib/watchr
+EnvironmentFile=-/etc/watchr.env
+ExecStart=/opt/node/bin/node src/server.ts
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/watchr
+
+[Install]
+WantedBy=multi-user.target

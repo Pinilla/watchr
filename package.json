@@ -1,0 +1,23 @@
+{
+  "name": "watchr",
+  "version": "0.1.0",
+  "description": "Two people swipe on movies and TV shows, and the ones they both want to watch become matches.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "sample": "node scripts/sample-server.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "format": "oxlint --fix --quiet; oxlint --fix --quiet; prettier --write --log-level warn . && oxlint",
+    "check-format": "oxlint && prettier --check .",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "oxlint": "^1.95.0",
+    "prettier": "^3.10.1"
+  }
+}

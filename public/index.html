@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#14121a" />
+    <title>Watchr</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="app.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main id="login" class="login" hidden>
+      <h1>Watchr</h1>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+        />
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required />
+        <button type="submit" class="primary">Log in</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+    </main>
+
+    <main id="swipe" class="swipe" hidden>
+      <header class="top">
+        <h1>Watchr</h1>
+        <a href="#matches" class="matches-link"
+          >Matches <span id="match-badge" class="badge" hidden></span
+        ></a>
+      </header>
+      <div id="stack" class="stack-area"></div>
+      <div id="empty" class="empty" hidden>
+        <h2>No cards right now</h2>
+        <p>Watchr is looking for more titles.</p>
+        <button id="try-again" class="secondary">Check again</button>
+      </div>
+      <div class="controls">
+        <button id="undo" class="control undo" disabled>
+          <span aria-hidden="true">↶</span>Undo
+        </button>
+        <button id="no" class="control no"><span aria-hidden="true">✕</span>No</button>
+        <button id="yes" class="control yes"><span aria-hidden="true">♥</span>Yes</button>
+        <button id="seen" class="control seen"><span aria-hidden="true">✓</span>Seen it</button>
+      </div>
+    </main>
+
+    <main id="matches" class="matches" hidden>
+      <header class="top">
+        <a class="link" href="#">‹ Back</a>
+        <h1>Matches</h1>
+      </header>
+      <p id="no-matches" class="muted" hidden>
+        Nothing yet. A title lands here when you both say yes to it.
+      </p>
+      <ul id="to-watch" class="match-list"></ul>
+      <section id="watched-section" hidden>
+        <h2>Watched</h2>
+        <ul id="watched" class="match-list"></ul>
+      </section>
+      <footer class="about muted">
+        <p><span id="account-name"></span> · <button id="log-out" class="link">Log out</button></p>
+        <img src="tmdb.svg" alt="TMDB" width="90" />
+        <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        <p>
+          Ratings: Information courtesy of IMDb (<a href="https://www.imdb.com"
+            >https://www.imdb.com</a
+          >). Used with permission.
+        </p>
+      </footer>
+    </main>
+
+    <dialog id="rate-dialog" class="sheet">
+      <form method="dialog">
+        <h2>Did you like it?</h2>
+        <p id="rate-name" class="muted"></p>
+        <div class="buttons">
+          <button value="liked" class="primary">Liked it</button>
+          <button value="disliked" class="secondary">Didn't like it</button>
+          <button value="" class="link">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="match-dialog" class="sheet match-dialog">
+      <form method="dialog">
+        <h2>It's a match</h2>
+        <img id="match-poster" alt="" />
+        <p>You both want to watch <strong id="match-name"></strong>.</p>
+        <div class="buttons">
+          <button value="" class="primary">Keep swiping</button>
+          <button value="matches" class="secondary">See matches</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
